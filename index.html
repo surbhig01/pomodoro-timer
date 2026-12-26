@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro</title>
+<style>
+  :root { --c: #e4572e; }
+  body[data-mode="short"] { --c: #2a9d8f; }
+  body[data-mode="long"] { --c: #3d5a80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif;
+         background: var(--c); color: #fff; transition: background .4s; }
+  main { text-align: center; }
+  nav button, .ctl button { font: inherit; border: 0; cursor: pointer; border-radius: 8px; }
+  nav button { background: transparent; color: #fff; padding: 6px 14px; opacity: .7; }
+  nav button.on { background: rgba(0,0,0,.18); opacity: 1; }
+  .dial { position: relative; width: 240px; height: 240px; margin: 28px auto; }
+  svg { transform: rotate(-90deg); }
+  circle { fill: none; stroke-width: 8; }
+  #time { position: absolute; inset: 0; display: grid; place-items: center; font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ctl button { padding: 12px 34px; margin: 0 6px; font-weight: 700; font-size: 18px; }
+  #start { background: #fff; color: var(--c); }
+  #reset { background: rgba(0,0,0,.18); color: #fff; }
+  p { opacity: .8; }
+</style>
+</head>
+<body data-mode="focus">
+<main>
+  <nav>
+    <button data-mode="focus">Focus</button>
+    <button data-mode="short">Short break</button>
+    <button data-mode="long">Long break</button>
+  </nav>
+  <div class="dial">
+    <svg width="240" height="240">
+      <circle cx="120" cy="120" r="110" stroke="rgba(255,255,255,.25)"/>
+      <circle id="ring" cx="120" cy="120" r="110" stroke="#fff" stroke-dasharray="691" stroke-linecap="round"/>
+    </svg>
+    <div id="time">25:00</div>
+  </div>
+  <div class="ctl"><button id="start">Start</button><button id="reset">Reset</button></div>
+  <p>Focus sessions done: <b id="count">0</b> · press Space to start/pause</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
